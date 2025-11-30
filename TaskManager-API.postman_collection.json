@@ -1,0 +1,388 @@
+{
+  "info": {
+    "name": "Task Manager REST API",
+    "description": "Complete test collection for Task Manager REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get All Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "2. Create Task - High Priority",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete project documentation\",\n  \"description\": \"Write comprehensive API documentation\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2025-12-01T17:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "3. Create Task - Medium Priority (Today)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Review code\",\n  \"description\": \"Review pull requests\",\n  \"priority\": \"MEDIUM\",\n  \"dueDate\": \"2025-11-30T23:59:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "4. Create Task - Low Priority (Next Week)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Update dependencies\",\n  \"description\": \"Update Maven dependencies\",\n  \"priority\": \"LOW\",\n  \"dueDate\": \"2025-12-07T12:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "5. Get Task by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "6. Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete project documentation - UPDATED\",\n  \"description\": \"Write comprehensive API documentation with examples\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2025-12-01T17:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "7. Update Status to IN_PROGRESS",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/1/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "1", "status"]
+        }
+      }
+    },
+    {
+      "name": "8. Update Status to COMPLETED",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/2/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "2", "status"]
+        }
+      }
+    },
+    {
+      "name": "9. Filter by Period - TODAY",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?period=TODAY",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "period",
+              "value": "TODAY"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Filter by Period - WEEK",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?period=WEEK",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "period",
+              "value": "WEEK"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Filter by Period - MONTH",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?period=MONTH",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "period",
+              "value": "MONTH"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Filter by Status - COMPLETED",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?status=COMPLETED",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "status",
+              "value": "COMPLETED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Filter by Priority - HIGH",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?priority=HIGH",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "priority",
+              "value": "HIGH"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Filter by Period and Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?period=WEEK&status=PENDING",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "period",
+              "value": "WEEK"
+            },
+            {
+              "key": "status",
+              "value": "PENDING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Sort by Due Date ASC",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks?sort=dueDate&order=ASC",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"],
+          "query": [
+            {
+              "key": "sort",
+              "value": "dueDate"
+            },
+            {
+              "key": "order",
+              "value": "ASC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "16. Error - Get Non-existent Task (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "999"]
+        }
+      }
+    },
+    {
+      "name": "17. Error - Create Invalid Task (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"description\": \"This should fail due to empty title\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "18. Delete Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "3"]
+        }
+      }
+    },
+    {
+      "name": "19. Verify Deletion (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/tasks/3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "tasks", "3"]
+        }
+      }
+    }
+  ]
+}
